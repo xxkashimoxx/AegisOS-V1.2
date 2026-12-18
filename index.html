@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AegisOS — Cockpit de Tráfego Pago</title>
+<meta name="description" content="AegisOS: aprender, simular e operar tráfego pago com decisão humana. Cliente inicial: GM Estética Avançada.">
+<style>
+:root{--bg:#120d1f;--panel:#1b1430;--panel2:#231a3d;--line:#3a2c5f;--text:#f2edff;--muted:#b9aedd;--accent:#8b5cf6;--accent2:#c4b5fd;--gold:#e4c790;--navy:#112936;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a1b52,transparent),var(--bg);color:var(--text)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin:8px 0 18px}
+.logo{font-size:30px;font-weight:800;letter-spacing:.5px}.logo span{color:var(--accent2)}
+.sub{color:var(--muted);font-size:14px;margin-top:2px}
+.switch{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
+.switch button{border:0;background:transparent;color:var(--muted);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px}
+.switch button.on{background:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px}
+h1{font-size:26px;line-height:1.15;margin:0 0 8px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:18px 0 8px}
+p{color:var(--muted);line-height:1.55}.small{font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#150f28;border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{display:block;font-size:22px}.kpi span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}label b{color:var(--text);float:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input,select,textarea{width:100%;background:#150f28;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;background:var(--accent);color:#fff;margin-top:14px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--accent2);font-size:12px;font-weight:700}
+.badge.warn{color:var(--warn);border-color:#6b5518}.badge.ok{color:var(--ok);border-color:#14532d}
+.creative{background:linear-gradient(160deg,#16344a,var(--navy) 55%,#0b1d29);border:1px solid #35566d;border-radius:16px;padding:26px 22px;text-align:center;color:#f5ead2}
+.creative .brand{letter-spacing:.22em;font-size:11px;color:var(--gold)}
+.creative .head{font-family:Georgia,serif;font-size:34px;line-height:1.12;margin:16px 0 8px}
+.creative .head em{color:var(--gold)}
+.creative .cta{display:inline-block;margin-top:16px;border:1px solid var(--gold);color:#fff;border-radius:999px;padding:9px 18px;font-size:14px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #2c2149}.check:last-child{border:0}
+.check input{width:auto;margin-top:3px;accent-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #2c2149}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:var(--accent2)}
+.hidden{display:none!important}
+footer{color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
+.decision{border-left:4px solid var(--accent);background:#150f28;border-radius:10px;padding:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="logo">AEGIS<span>OS</span></div><div class="sub">Cockpit de tráfego pago · humano alimenta, sistema ajuda a ler e decidir</div></div>
+  <div class="switch" role="tablist">
+    <button id="tabSim" class="on" onclick="setMode('sim')">Simulação</button>
+    <button id="tabReal" onclick="setMode('real')">Operação real · Meta</button>
+  </div>
+</header>
+
+<section id="modeSim" class="grid">
+  <div class="card">
+    <span class="badge">SIMULAÇÃO</span>
+    <h1 style="margin-top:12px">Teste o funil antes de gastar um real.</h1>
+    <p>Arraste e veja o efeito na hora. Isto é simulação para aprender — não é previsão nem dado real da GM.</p>
+    <label>Orçamento por dia <b id="vBudget"></b></label><input type="range" id="budget" min="10" max="200" step="5" value="30">
+    <label>CPC estimado <b id="vCpc"></b></label><input type="range" id="cpc" min="0.5" max="10" step="0.1" value="2.5">
+    <label>Clique → conversa no WhatsApp <b id="vConv"></b></label><input type="range" id="conv" min="2" max="60" step="1" value="20">
+    <label>Conversa → avaliação agendada <b id="vBook"></b></label><input type="range" id="book" min="2" max="80" step="1" value="25">
+    <div class="kpis">
+      <div class="kpi"><span>Cliques/dia</span><b id="kClicks">–</b></div>
+      <div class="kpi"><span>Conversas/dia</span><b id="kChats">–</b></div>
+      <div class="kpi"><span>Agendamentos/dia</span><b id="kBooks">–</b></div>
+      <div class="kpi"><span>Custo/agendamento</span><b id="kCost">–</b></div>
+    </div>
+    <button class="btn" onclick="simToReal()">Usar como rascunho real</button>
+  </div>
+  <div class="card">
+    <h2>Como ler isto</h2>
+    <p><b>CTR baixo</b> costuma apontar criativo ou público. <b>Muito clique e pouca conversa</b> aponta oferta, página ou atrito no WhatsApp. <b>Conversa sem agendamento</b> aponta atendimento e oferta — não adianta escalar orçamento por cima disso.</p>
+    <p>Regra do AegisOS: critério de sucesso e de pausa se definem <b>antes</b> de lançar. O sistema sugere, o humano decide.</p>
+    <details><summary>Meta × Google, em uma frase</summary><p>Google captura quem já busca. Meta cria demanda em quem ainda não buscou. Para estética local, os dois têm trabalho diferente.</p></details>
+    <details><summary>Compliance em estética</summary><p>Sem promessa de resultado, sem antes/depois enganoso, avaliação individual sempre. Criativo faceless ou foto real aprovada — nunca rosto gerado da profissional.</p></details>
+  </div>
+</section>
+
+<section id="modeReal" class="grid hidden">
+  <div class="card">
+    <span class="badge warn">PRÉ-VOO · GASTO NÃO APROVADO</span>
+    <h1 style="margin-top:12px">GM — Ainda dá tempo antes das festas?</h1>
+    <p><b>GM_META_WhatsApp_FestasToxina_Tijuca_Teste01</b><br>Toxina botulínica e hidratação profunda · conversas no WhatsApp para avaliação · Tijuca e entorno · Advantage+ amplo, mulheres 45+ como público principal.</p>
+    <div class="kpis">
+      <div class="kpi"><span>Orçamento/dia</span><b>R$ 30</b></div>
+      <div class="kpi"><span>Teto total</span><b>R$ 210</b></div>
+      <div class="kpi"><span>Teste</span><b>7 dias</b></div>
+      <div class="kpi"><span>Revisão</span><b>3 dias / R$ 90</b></div>
+    </div>
+    <h3>Texto do anúncio</h3>
+    <p id="adText">Ainda dá tempo antes das festas?<br><br>Toxina botulínica e hidratação profunda costumam mostrar efeito em poucos dias. Ideais para chegar bem nas fotos.<br><br>Na GM Estética Avançada, na Tijuca, a avaliação é individual, com a Dra. Goreti Magalhães.<br><br>Chame no WhatsApp e agende sua avaliação.</p>
+    <button class="btn" onclick="copyPlan()">Copiar plano de lançamento</button>
+    <button class="btn ghost" onclick="copyText()">Copiar texto do anúncio</button>
+    <p class="small" id="copyMsg"></p>
+
+    <h3>Leitura diária real</h3>
+    <div class="row">
+      <div><label>Data</label><input type="date" id="rDate"></div>
+      <div><label>Gasto (R$)</label><input type="number" id="rSpend" min="0" step="0.01" placeholder="30,00"></div>
+      <div><label>Impressões</label><input type="number" id="rImp" min="0" placeholder="4000"></div>
+      <div><label>Cliques</label><input type="number" id="rClicks" min="0" placeholder="80"></div>
+      <div><label>Conversas WhatsApp</label><input type="number" id="rChats" min="0" placeholder="16"></div>
+      <div><label>Agendamentos</label><input type="number" id="rBooks" min="0" placeholder="4"></div>
+    </div>
+    <button class="btn" onclick="addReading()">Registrar leitura</button>
+    <div id="decision" class="decision hidden"></div>
+    <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Data</th><th>Gasto</th><th>CTR</th><th>CPC</th><th>R$/conversa</th><th>R$/agend.</th></tr></thead><tbody id="readings"></tbody></table></div>
+  </div>
+
+  <div>
+    <div class="creative">
+      <div class="brand">DRA. GORETI MAGALHÃES · ESTÉTICA AVANÇADA</div>
+      <div class="head">Ainda dá tempo<br><em>antes das festas?</em></div>
+      <p style="color:#e8dcc0">O que age rápido<br>Toxina botulínica e hidratação profunda costumam mostrar efeito em poucos dias. Ideais para chegar bem nas fotos.</p>
+      <span class="cta">Agendar avaliação</span>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Pré-voo</h2>
+      <div id="checks"></div>
+      <p class="small">Esta versão pública não está conectada ao Meta Ads, não publica e não gasta nada. Lançamento real exige conta autorizada, criativo aprovado pela Dra. Goreti e confirmação final do teto.</p>
+    </div>
+  </div>
+</section>
+
+<footer>AegisOS por Kashimo · cliente inicial GM Estética Avançada, Tijuca, Rio de Janeiro · predecessor: GM Tráfego — Copiloto · dados desta página ficam só no seu navegador.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function setMode(m){
+  $('modeSim').classList.toggle('hidden',m!=='sim');
+  $('modeReal').classList.toggle('hidden',m!=='real');
+  $('tabSim').classList.toggle('on',m==='sim');
+  $('tabReal').classList.toggle('on',m==='real');
+}
+function sim(){
+  const b=+$('budget').value,c=+$('cpc').value,cv=+$('conv').value/100,bk=+$('book').value/100;
+  $('vBudget').textContent=money(b);$('vCpc').textContent=money(c);
+  $('vConv').textContent=$('conv').value+'%';$('vBook').textContent=$('book').value+'%';
+  const clicks=b/c,chats=clicks*cv,books=chats*bk;
+  $('kClicks').textContent=clicks.toFixed(0);
+  $('kChats').textContent=chats.toFixed(1);
+  $('kBooks').textContent=books.toFixed(1);
+  $('kCost').textContent=books>0?money(b/books):'–';
+}
+['budget','cpc','conv','book'].forEach(id=>$(id).addEventListener('input',sim));sim();
+function simToReal(){setMode('real');window.scrollTo({top:0,behavior:'smooth'})}
+const plan=`PLANO DE LANÇAMENTO — GM_META_WhatsApp_FestasToxina_Tijuca_Teste01
+Objetivo: conversas no WhatsApp para agendamento de avaliação
+Tratamento: Toxina botulínica e hidratação profunda
+Ângulo: Ainda dá tempo antes das festas? O que age rápido
+Público: Advantage+ amplo, Tijuca e entorno, mulheres 45+ como público principal
+Orçamento: R$ 30/dia · teto R$ 210 · 7 dias
+Revisão: 3 dias completos ou R$ 90 gastos
+Pausa: zero conversa na revisão = pausar e diagnosticar criativo/oferta/destino
+Sucesso: linha de base real de custo por conversa e por agendamento
+Destino: WhatsApp da GM com mensagem pré-preenchida identificando o anúncio`;
+async function copyPlan(){await navigator.clipboard.writeText(plan);$('copyMsg').textContent='Plano copiado.'}
+async function copyText(){await navigator.clipboard.writeText($('adText').innerText);$('copyMsg').textContent='Texto copiado.'}
+const checkItems=[
+ ['conta','Conta Meta da GM acessível e autorizada'],
+ ['pagina','Página e Instagram @dragoretimagalhaes ligados'],
+ ['whatsapp','WhatsApp comercial respondendo'],
+ ['pixel','Pixel/dataset verificado de verdade'],
+ ['criativo','Criativo e texto aprovados pela Dra. Goreti'],
+ ['teto','Teto de R$ 210 confirmado por quem paga']
+];
+let checks=JSON.parse(localStorage.getItem('aegis-checks')||'{}');
+function renderChecks(){
+  $('checks').innerHTML=checkItems.map(([k,label])=>`<label class="check"><input type="checkbox" ${checks[k]?'checked':''} onchange="toggleCheck('${k}',this.checked)"><span>${label}</span></label>`).join('');
+}
+function toggleCheck(k,v){checks[k]=v;localStorage.setItem('aegis-checks',JSON.stringify(checks))}
+renderChecks();
+let readings=JSON.parse(localStorage.getItem('aegis-readings')||'[]');
+function fmt(v,suffix=''){return isFinite(v)?v.toFixed(2).replace('.',',')+suffix:'–'}
+function renderReadings(){
+  $('readings').innerHTML=readings.map(r=>`<tr><td>${r.date}</td><td>${money(r.spend)}</td><td>${fmt(r.imp?r.clicks/r.imp*100:NaN,'%')}</td><td>${r.clicks?money(r.spend/r.clicks):'–'}</td><td>${r.chats?money(r.spend/r.chats):'–'}</td><td>${r.books?money(r.spend/r.books):'–'}</td></tr>`).join('')||'<tr><td colspan="6">Nenhuma leitura registrada ainda.</td></tr>';
+  const total=readings.reduce((a,r)=>a+r.spend,0),chats=readings.reduce((a,r)=>a+r.chats,0),books=readings.reduce((a,r)=>a+r.books,0);
+  const d=$('decision');
+  if(!readings.length){d.classList.add('hidden');return}
+  d.classList.remove('hidden');
+  let msg='';
+  if(total>=90&&chats===0)msg='Critério de pausa atingido: R$ '+total.toFixed(2)+' gastos sem conversa. Sugestão: pausar e diagnosticar criativo, oferta e destino antes de gastar mais.';
+  else if(chats>0&&books===0)msg='Há conversas sem agendamento. Sugestão: corrigir roteiro de atendimento e oferta no WhatsApp antes de escalar.';
+  else if(books>0)msg='Há agendamentos: custo atual de '+money(total/books)+' por agendamento, usando '+money(total)+' do teto de R$ 210. Sugestão: manter até a revisão planejada e decidir com o humano.';
+  else msg='Dados insuficientes para decidir. Continue até a revisão de 3 dias ou R$ 90, sem mexer por ansiedade.';
+  d.innerHTML='<b>Leitura do AegisOS</b><p style="margin:6px 0 0">'+msg+'</p>';
+}
+function addReading(){
+  const r={date:$('rDate').value||new Date().toISOString().slice(0,10),spend:+$('rSpend').value||0,imp:+$('rImp').value||0,clicks:+$('rClicks').value||0,chats:+$('rChats').value||0,books:+$('rBooks').value||0};
+  readings.push(r);localStorage.setItem('aegis-readings',JSON.stringify(readings));renderReadings();
+}
+$('rDate').value=new Date().toISOString().slice(0,10);renderReadings();
+</script>
+</body>
+</html>
