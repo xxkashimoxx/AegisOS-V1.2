@@ -56,7 +56,7 @@ footer{color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
 .preset:hover,.preset.on{border-color:var(--accent)}
 .hint{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.45}
 .translator{background:#150f28;border:1px dashed var(--line);border-radius:14px;padding:14px;margin-top:14px;line-height:1.6}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 @media(max-width:820px){.plans{grid-template-columns:minmax(0,1fr)}}
 .plan{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
 .plan.featured{border-color:var(--accent)}
@@ -182,11 +182,11 @@ footer{color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
 <button id="billMonthly" class="on" onclick="billing('monthly')">Mensal</button>
 <button id="billYearly" onclick="billing('yearly')">Anual · 2 meses grátis</button>
 </div>
-<div class="plans" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="plans">
 <div class="plan">
 <h3>Free</h3>
 <div class="price" data-monthly="R$ 0" data-yearly="R$ 0">R$ 0</div>
-<span class="hint" data-period>/mês</span>
+<span class="hint">/mês</span>
 <ul><li>1 negócio</li><li>Simulações ilimitadas</li><li>Presets e sugestões de números</li><li>Checklist de lançamento</li><li>Até 30 leituras por mês</li><li>Regras de decisão</li></ul>
 <button class="btn" onclick="interest('Free')">Começar grátis</button>
 </div>
@@ -307,7 +307,9 @@ function saveInterest(){
   const name=$('intName').value.trim(),contact=$('intContact').value.trim();
   if(!name||!contact){$('interestMsg').textContent='Preenche nome e contato pra gente te chamar de volta.';return;}
   if(!AEGIS_WHATSAPP){$('interestMsg').textContent='Canal de contato em configuração — tenta de novo em instantes.';return;}
-  const msg='Olá! Sou '+name+' e quero o piloto de 14 dias do AegisOS no plano '+chosenPlan+'. Meu contato: '+contact;
+  const msg=chosenPlan==='SuperUser'
+    ? 'Olá! Sou '+name+' e quero o piloto assistido de 14 dias do AegisOS SuperUser. Meu contato: '+contact
+    : 'Olá! Sou '+name+' e quero começar no AegisOS Free. Meu contato: '+contact;
   window.open('https://wa.me/'+AEGIS_WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
   $('interestMsg').textContent='Abrindo seu WhatsApp com a mensagem pronta — é só enviar para concluir.';
 }
