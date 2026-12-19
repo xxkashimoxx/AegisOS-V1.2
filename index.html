@@ -50,6 +50,12 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:var(--accen
 .hidden{display:none!important}
 footer{color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
 .decision{border-left:4px solid var(--accent);background:#150f28;border-radius:10px;padding:14px;margin-top:14px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.preset{flex:1 1 140px;background:#150f28;border:1px solid var(--line);color:var(--text);border-radius:14px;padding:12px;text-align:left;cursor:pointer}
+.preset b{display:block;font-size:15px}.preset span{color:var(--muted);font-size:12px;line-height:1.4;display:block;margin-top:3px}
+.preset:hover,.preset.on{border-color:var(--accent)}
+.hint{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.45}
+.translator{background:#150f28;border:1px dashed var(--line);border-radius:14px;padding:14px;margin-top:14px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -67,16 +73,28 @@ footer{color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
     <span class="badge">SIMULAÇÃO</span>
     <h1 style="margin-top:12px">Teste o funil antes de gastar um real.</h1>
     <p>Arraste e veja o efeito na hora. Isto é simulação para aprender — não é previsão nem dado real da GM.</p>
+    <h3>Comece por um preset</h3>
+    <div class="presets">
+      <button class="preset" onclick="preset(20,2.5,20,25,this)"><b>Conservador · R$ 20/dia</b><span>Teto R$ 140 em 7 dias. Aprende gastando pouco, demora mais pra ter dado.</span></button>
+      <button class="preset on" onclick="preset(30,2.5,20,25,this)"><b>Recomendado · R$ 30/dia</b><span>Teto R$ 210 em 7 dias. O plano atual da GM: equilíbrio entre custo e velocidade.</span></button>
+      <button class="preset" onclick="preset(50,2.5,20,25,this)"><b>Acelerado · R$ 50/dia</b><span>Teto R$ 350 em 7 dias. Dado rápido, só com aprovação e atendimento pronto.</span></button>
+    </div>
+    <p class="hint">Sugestões iniciais para testar — ajuste com os dados reais da GM assim que a primeira campanha rodar.</p>
     <label>Orçamento por dia <b id="vBudget"></b></label><input type="range" id="budget" min="10" max="200" step="5" value="30">
+    <div class="hint">Faixa sugerida pra teste local: R$ 20–R$ 50/dia. Abaixo disso o aprendizado fica lento.</div>
     <label>CPC estimado <b id="vCpc"></b></label><input type="range" id="cpc" min="0.5" max="10" step="0.1" value="2.5">
+    <div class="hint">Faixa sugerida: R$ 1,50–R$ 4,00 por clique. Acima disso, desconfie de criativo ou público.</div>
     <label>Clique → conversa no WhatsApp <b id="vConv"></b></label><input type="range" id="conv" min="2" max="60" step="1" value="20">
+    <div class="hint">Faixa sugerida: 10–30% dos cliques viram conversa. Menos que isso aponta atrito na oferta ou no WhatsApp.</div>
     <label>Conversa → avaliação agendada <b id="vBook"></b></label><input type="range" id="book" min="2" max="80" step="1" value="25">
+    <div class="hint">Faixa sugerida: 15–40% das conversas agendam. Depende mais do atendimento do que do anúncio.</div>
     <div class="kpis">
       <div class="kpi"><span>Cliques/dia</span><b id="kClicks">–</b></div>
       <div class="kpi"><span>Conversas/dia</span><b id="kChats">–</b></div>
       <div class="kpi"><span>Agendamentos/dia</span><b id="kBooks">–</b></div>
       <div class="kpi"><span>Custo/agendamento</span><b id="kCost">–</b></div>
     </div>
+    <div class="translator" id="translator"></div>
     <button class="btn" onclick="simToReal()">Usar como rascunho real</button>
   </div>
   <div class="card">
@@ -85,6 +103,16 @@ footer{color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
     <p>Regra do AegisOS: critério de sucesso e de pausa se definem <b>antes</b> de lançar. O sistema sugere, o humano decide.</p>
     <details><summary>Meta × Google, em uma frase</summary><p>Google captura quem já busca. Meta cria demanda em quem ainda não buscou. Para estética local, os dois têm trabalho diferente.</p></details>
     <details><summary>Compliance em estética</summary><p>Sem promessa de resultado, sem antes/depois enganoso, avaliação individual sempre. Criativo faceless ou foto real aprovada — nunca rosto gerado da profissional.</p></details>
+    <h3>Cenários de custo por conversa</h3>
+    <p>Com o teto de <b>R$ 210</b>, quantas conversas o teste compra em cada cenário:</p>
+    <table><thead><tr><th>Custo/conversa</th><th>Conversas no teste</th><th>Leitura</th></tr></thead><tbody>
+      <tr><td>R$ 10</td><td>~21</td><td>Ótimo sinal, dá pra aprender rápido</td></tr>
+      <tr><td>R$ 20</td><td>~10</td><td>Cenário do meio, teste saudável</td></tr>
+      <tr><td>R$ 40</td><td>~5</td><td>Caro: revisar criativo e oferta</td></tr>
+    </tbody></table>
+    <p class="hint">Cenários para intuição, não benchmark garantido. O número que vale é o da primeira campanha real.</p>
+    <h3>Regras de decisão com número</h3>
+    <p>Revisar em <b>3 dias ou 30% do teto</b> (R$ 63 de R$ 210). Gastou <b>~3x o custo-alvo de conversa sem nenhuma conversa</b>: pausar e diagnosticar. Escalar só <b>+20% por vez</b> e só depois de agendamento real — nunca dobrar orçamento de uma vez. CTR a partir de <b>~1%</b> como sinal inicial de criativo vivo, sem tratar como regra.</p>
   </div>
 </section>
 
@@ -154,6 +182,15 @@ function sim(){
   $('kChats').textContent=chats.toFixed(1);
   $('kBooks').textContent=books.toFixed(1);
   $('kCost').textContent=books>0?money(b/books):'–';
+  const weekChats=chats*7,weekBooks=books*7;
+  const for10=books>0?(10/7)/books*b:0;
+  $('translator').innerHTML='<b>Traduzindo:</b> com '+money(b)+'/dia neste cenário, você compra ~<b>'+weekChats.toFixed(0)+' conversas</b> e ~<b>'+weekBooks.toFixed(0)+' agendamentos</b> por semana. Para mirar <b>10 agendamentos/semana</b> neste mesmo cenário, o orçamento seria ≈ <b>'+money(for10)+'/dia</b>.';
+}
+function preset(b,c,cv,bk,el){
+  $('budget').value=b;$('cpc').value=c;$('conv').value=cv;$('book').value=bk;
+  document.querySelectorAll('.preset').forEach(p=>p.classList.remove('on'));
+  if(el)el.classList.add('on');
+  sim();
 }
 ['budget','cpc','conv','book'].forEach(id=>$(id).addEventListener('input',sim));sim();
 function simToReal(){setMode('real');window.scrollTo({top:0,behavior:'smooth'})}
