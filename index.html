@@ -177,49 +177,38 @@ footer{color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
 
 <section class="card" style="margin-top:16px" id="planos">
 <h2>Planos do AegisOS</h2>
-<p>Operação de tráfego assistida para clínicas e negócios locais que anunciam para o WhatsApp. Você alimenta os dados e aprova o gasto; o Aegis sugere números, freios e a próxima decisão. Sem promessa de resultado.</p>
+<p>Tráfego assistido para clínicas e negócios locais que anunciam para o WhatsApp. Sem promessa de resultado.</p>
 <div class="billing">
 <button id="billMonthly" class="on" onclick="billing('monthly')">Mensal</button>
 <button id="billYearly" onclick="billing('yearly')">Anual · 2 meses grátis</button>
 </div>
-<div class="plans">
+<div class="plans" style="grid-template-columns:repeat(2,minmax(0,1fr))">
 <div class="plan">
-<h3>Essencial</h3>
-<div class="price" data-monthly="R$ 79" data-yearly="R$ 790">R$ 79</div>
+<h3>Free</h3>
+<div class="price" data-monthly="R$ 0" data-yearly="R$ 0">R$ 0</div>
 <span class="hint" data-period>/mês</span>
-<ul><li>1 negócio</li><li>Presets e sugestões de números</li><li>Simulador de orçamento</li><li>Checklist de lançamento</li><li>Leituras manuais e regras de decisão</li></ul>
-<button class="btn" onclick="interest('Essencial')">Quero o piloto de 14 dias</button>
+<ul><li>1 negócio</li><li>Simulações ilimitadas</li><li>Presets e sugestões de números</li><li>Checklist de lançamento</li><li>Até 30 leituras por mês</li><li>Regras de decisão</li></ul>
+<button class="btn" onclick="interest('Free')">Começar grátis</button>
 </div>
 <div class="plan featured">
-<span class="badge">Mais indicado</span>
-<h3>Profissional</h3>
+<span class="badge">Tudo liberado</span>
+<h3>SuperUser</h3>
 <div class="price" data-monthly="R$ 179" data-yearly="R$ 1.790">R$ 179</div>
 <span class="hint" data-period>/mês</span>
-<ul><li>Tudo do Essencial</li><li>Campanhas ilimitadas do cliente</li><li>Tradutor de metas</li><li>Relatório semanal pronto para enviar</li><li>Histórico e comparação de testes</li></ul>
-<button class="btn" onclick="interest('Profissional')">Quero o piloto de 14 dias</button>
-</div>
-<div class="plan">
-<h3>Agência</h3>
-<div class="price" data-monthly="R$ 399" data-yearly="R$ 3.990">R$ 399</div>
-<span class="hint" data-period>/mês</span>
-<ul><li>Até 10 clientes</li><li>Visão consolidada dos clientes</li><li>Relatório com a sua marca</li><li>Prioridade no suporte</li></ul>
-<button class="btn" onclick="interest('Agência')">Quero o piloto de 14 dias</button>
+<ul><li>Uso ilimitado, todos os recursos</li><li>Clientes e campanhas ilimitados</li><li>Leituras ilimitadas</li><li>Tradutor de metas</li><li>Relatório semanal pronto para enviar</li><li>Histórico e comparação de testes</li><li>Relatório com a sua marca</li><li>Prioridade no suporte</li></ul>
+<button class="btn" onclick="interest('SuperUser')">Quero o piloto de 14 dias</button>
 </div>
 </div>
-<p class="hint" style="margin-top:14px">Piloto assistido de 14 dias. Ao ativar, cobrança via Pix ou cartão; cancele quando quiser. O gasto de mídia é do cliente e sempre aprovado por ele.</p>
+<p class="hint" style="margin-top:14px">Piloto assistido de 14 dias no SuperUser. Cobrança via Pix ou cartão ao ativar; cancele quando quiser. Gasto de mídia sempre aprovado pelo cliente.</p>
 <div id="interestBox" style="display:none;margin-top:16px">
 <h3>Registrar interesse — <span id="interestPlan"></span></h3>
 <label>Seu nome</label><input type="text" id="intName" placeholder="Nome">
 <label>WhatsApp ou e-mail</label><input type="text" id="intContact" placeholder="Como te chamamos de volta">
-<button class="btn" onclick="saveInterest()">Enviar interesse</button>
+<button class="btn" onclick="saveInterest()">Enviar pelo WhatsApp</button>
 <p class="hint" id="interestMsg"></p>
 </div>
-<h3>Perguntas frequentes</h3>
-<details><summary>Precisa conectar a Meta para começar?</summary><p>Não. O começo é lançamento guiado e leituras manuais; a integração automática é a fase seguinte.</p></details>
-<details><summary>O Aegis garante resultado?</summary><p>Não. Ele é uma ferramenta de decisão com freios: sugere números, teto, revisão e pausa. Resultado depende de oferta, atendimento e mercado.</p></details>
-<details><summary>Quem aprova o gasto?</summary><p>Sempre o cliente. Nada é publicado ou gasto sem aprovação explícita e teto confirmado.</p></details>
-<details><summary>Serve para qual negócio?</summary><p>Clínicas e serviços locais que agendam pelo WhatsApp: estética, odonto, fisio, salões premium e similares.</p></details>
 </section>
+
 
 <footer>AegisOS por Kashimo · cliente inicial GM Estética Avançada, Tijuca, Rio de Janeiro · predecessor: GM Tráfego — Copiloto · dados desta página ficam só no seu navegador.</footer>
 </div>
@@ -313,13 +302,14 @@ function interest(plan){
   $('interestBox').style.display='block';
   $('interestBox').scrollIntoView({behavior:'smooth',block:'center'});
 }
+const AEGIS_WHATSAPP='5521974960403';
 function saveInterest(){
   const name=$('intName').value.trim(),contact=$('intContact').value.trim();
   if(!name||!contact){$('interestMsg').textContent='Preenche nome e contato pra gente te chamar de volta.';return;}
-  const list=JSON.parse(localStorage.getItem('aegis-interest')||'[]');
-  list.push({plan:chosenPlan,name,contact,at:new Date().toISOString()});
-  localStorage.setItem('aegis-interest',JSON.stringify(list));
-  $('interestMsg').textContent='Interesse registrado no plano '+chosenPlan+'. Te chamamos para montar o piloto de 14 dias.';
+  if(!AEGIS_WHATSAPP){$('interestMsg').textContent='Canal de contato em configuração — tenta de novo em instantes.';return;}
+  const msg='Olá! Sou '+name+' e quero o piloto de 14 dias do AegisOS no plano '+chosenPlan+'. Meu contato: '+contact;
+  window.open('https://wa.me/'+AEGIS_WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+  $('interestMsg').textContent='Abrindo seu WhatsApp com a mensagem pronta — é só enviar para concluir.';
 }
 </script>
 </body>
