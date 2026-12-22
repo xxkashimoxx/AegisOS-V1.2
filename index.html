@@ -164,8 +164,8 @@ footer{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04e
 <section id="modeReal" class="grid hidden">
   <div class="card">
     <span class="badge warn">PRÉ-VOO · GASTO NÃO APROVADO</span>
-    <h1 style="margin-top:12px">GM — Ainda dá tempo antes das festas?</h1>
-    <p><b>GM_META_WhatsApp_FestasToxina_Tijuca_Teste01</b><br>Toxina botulínica e hidratação profunda · conversas no WhatsApp para avaliação · Tijuca e entorno · Advantage+ amplo, mulheres 45+ como público principal.</p>
+    <h1 style="margin-top:12px">GM — Ainda dá tempo antes do Ano Novo?</h1>
+    <p><b>GM_META_WhatsApp_AnoNovoToxina_Tijuca_Teste01</b><br>Toxina botulínica e hidratação profunda · conversas no WhatsApp para avaliação · Tijuca e entorno · Advantage+ amplo, mulheres 45+ como público principal.</p>
     <div class="kpis">
       <div class="kpi"><span>Orçamento/dia</span><b>R$ 30</b></div>
       <div class="kpi"><span>Teto total</span><b>R$ 210</b></div>
@@ -173,7 +173,7 @@ footer{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04e
       <div class="kpi"><span>Revisão</span><b>3 dias / R$ 90</b></div>
     </div>
     <h3>Texto do anúncio</h3>
-    <p id="adText">Ainda dá tempo antes das festas?<br><br>Toxina botulínica e hidratação profunda costumam mostrar efeito em poucos dias. Ideais para chegar bem nas fotos.<br><br>Na GM Estética Avançada, na Tijuca, a avaliação é individual, com a Dra. Goreti Magalhães.<br><br>Chame no WhatsApp e agende sua avaliação.</p>
+    <p id="adText">Ainda dá tempo antes do Ano Novo?<br><br>Toxina botulínica e hidratação profunda costumam mostrar efeito em poucos dias. Ideais para chegar bem nas fotos da virada.<br><br>Na GM Estética Avançada, na Tijuca, a avaliação é individual, com a Dra. Goreti Magalhães.<br><br>Chame no WhatsApp e agende sua avaliação.</p>
     <button class="btn" onclick="copyPlan()">Copiar plano de lançamento</button>
     <button class="btn ghost" onclick="copyText()">Copiar texto do anúncio</button>
     <p class="small" id="copyMsg"></p>
@@ -195,8 +195,8 @@ footer{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04e
   <div>
     <div class="creative">
       <div class="brand">DRA. GORETI MAGALHÃES · ESTÉTICA AVANÇADA</div>
-      <div class="head">Ainda dá tempo<br><em>antes das festas?</em></div>
-      <p style="color:#e8dcc0">O que age rápido<br>Toxina botulínica e hidratação profunda costumam mostrar efeito em poucos dias. Ideais para chegar bem nas fotos.</p>
+      <div class="head">Ainda dá tempo<br><em>antes do Ano Novo?</em></div>
+      <p style="color:#e8dcc0">O que age rápido<br>Toxina botulínica e hidratação profunda costumam mostrar efeito em poucos dias. Ideais para chegar bem nas fotos da virada.</p>
       <span class="cta">Agendar avaliação</span>
     </div>
     <div class="card" style="margin-top:16px">
@@ -274,16 +274,16 @@ function preset(b,c,cv,bk,el){
 }
 ['budget','cpc','conv','book'].forEach(id=>$(id).addEventListener('input',sim));sim();
 function simToReal(){setMode('real');window.scrollTo({top:0,behavior:'smooth'})}
-const plan=`PLANO DE LANÇAMENTO — GM_META_WhatsApp_FestasToxina_Tijuca_Teste01
+const plan=`PLANO DE LANÇAMENTO — GM_META_WhatsApp_AnoNovoToxina_Tijuca_Teste01
 Objetivo: conversas no WhatsApp para agendamento de avaliação
 Tratamento: Toxina botulínica e hidratação profunda
-Ângulo: Ainda dá tempo antes das festas? O que age rápido
+Ângulo: Ainda dá tempo antes do Ano Novo? O que age rápido
 Público: Advantage+ amplo, Tijuca e entorno, mulheres 45+ como público principal
 Orçamento: R$ 30/dia · teto R$ 210 · 7 dias
 Revisão: 3 dias completos ou R$ 90 gastos
 Pausa: zero conversa na revisão = pausar e diagnosticar criativo/oferta/destino
 Sucesso: linha de base real de custo por conversa e por agendamento
-Destino: WhatsApp da GM com mensagem pré-preenchida identificando o anúncio`;
+Destino: WhatsApp da GM com mensagem pré-preenchida identificando o anúncio de Ano Novo`;
 async function copyPlan(){await navigator.clipboard.writeText(plan);$('copyMsg').textContent='Plano copiado.'}
 async function copyText(){await navigator.clipboard.writeText($('adText').innerText);$('copyMsg').textContent='Texto copiado.'}
 const checkItems=[
