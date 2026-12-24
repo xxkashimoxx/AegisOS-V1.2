@@ -1,0 +1,1 @@
+{"functions":{"api/state.js":{"maxDuration":30}},"headers":[{"headers":[{"key":"Cache-Control","value":"no-store"}],"source":"/api/(.*)"}]}
